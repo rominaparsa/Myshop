@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}تماس با ما{% endblock %}
+
+{% block content %}
+<div style="max-width: 320px; margin: 40px auto; padding: 15px; background-color: #f9f9f9; border: 1px solid #ccc; border-radius: 10px;" dir="rtl">
+
+    <h2 style="color: #0e76a8; text-align: center; margin-bottom: 15px; font-weight: 700; font-size: 1.25rem;">تماس با ما</h2>
+
+    {% if success %}
+        <div class="alert alert-success" style="font-size: 0.85rem; text-align: center; margin-bottom: 12px;">پیام شما با موفقیت ارسال شد.</div>
+    {% endif %}
+
+    <form method="post" style="display: flex; flex-direction: column; gap: 10px;">
+        {% csrf_token %}
+
+        <div>
+            <label for="name" style="font-weight: 600; color: #333; margin-bottom: 4px; display: block; font-size: 0.9rem;">نام شما:</label>
+            <input type="text" name="name" id="name" required
+                style="width: 100%; padding: 6px; border: 1px solid #aaa; border-radius: 5px; font-size: 0.85rem; box-sizing: border-box; text-align: right;" />
+        </div>
+
+        <div>
+            <label for="email" style="font-weight: 600; color: #333; margin-bottom: 4px; display: block; font-size: 0.9rem;">ایمیل:</label>
+            <input type="email" name="email" id="email" required
+                style="width: 100%; padding: 6px; border: 1px solid #aaa; border-radius: 5px; font-size: 0.85rem; box-sizing: border-box; text-align: right;" />
+        </div>
+
+        <div>
+            <label for="message" style="font-weight: 600; color: #333; margin-bottom: 4px; display: block; font-size: 0.9rem;">پیام:</label>
+            <textarea name="message" id="message" rows="3" required
+                style="width: 100%; padding: 6px; border: 1px solid #aaa; border-radius: 5px; font-size: 0.85rem; box-sizing: border-box; resize: vertical; text-align: right;"></textarea>
+        </div>
+
+        <button type="submit"
+            style="width: 100%; background-color: #0e76a8; color: white; font-weight: 700; padding: 8px; border: none; border-radius: 8px; font-size: 0.95rem; cursor: pointer; transition: background-color 0.3s ease;">
+            ارسال پیام
+        </button>
+    </form>
+</div>
+{% endblock %}

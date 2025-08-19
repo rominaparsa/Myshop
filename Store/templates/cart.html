@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container d-flex justify-content-center" dir="rtl" style="padding: 0 15px; margin-top: 70px;">
+    <div style="max-width: 800px; width: 100%;">
+        <h2 class="text-center mb-4">🛒 سبد خرید</h2>
+
+        <style>
+            .custom-table {
+                border-collapse: separate;
+                border-spacing: 0;
+                width: 100%;
+                background-color: #fff;
+                border: 2px solid #198754;
+                border-radius: 8px;
+                overflow: hidden;
+            }
+
+            .custom-table th,
+            .custom-table td {
+                border: 1px solid #dee2e6;
+                padding: 12px;
+                text-align: center;
+                vertical-align: middle;
+            }
+
+            .custom-table thead {
+                background-color: #d1e7dd;
+                font-weight: bold;
+            }
+
+            .summary-container {
+                display: flex;
+                justify-content: flex-end;
+                margin-top: 20px;
+            }
+
+            .summary-box {
+                width: 300px;
+                background: #f8f9fa;
+                border: 2px solid #198754;
+                padding: 20px;
+                border-radius: 8px;
+                text-align: right;
+            }
+
+            .summary-box h5 {
+                margin-bottom: 20px;
+            }
+
+            .checkout-btn {
+                width: 100%;
+                font-weight: 700;
+                background-color: #198754;
+                border: none;
+                border-radius: 8px;
+                padding: 10px 0;
+                color: white;
+                box-shadow: 0 4px 10px rgba(25, 135, 84, 0.6);
+                transition: background 0.3s ease, box-shadow 0.3s ease;
+                cursor: pointer;
+                display: inline-block;
+                text-align: center;
+                text-decoration: none;
+            }
+
+            .checkout-btn:hover {
+                background-color: #146c43;
+                box-shadow: 0 6px 15px rgba(25, 135, 84, 0.8);
+                color: #e9f0ff;
+                text-decoration: none;
+            }
+        </style>
+
+        <!-- جدول سبد خرید -->
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th>محصول</th>
+                    <th>تعداد</th>
+                    <th>قیمت واحد</th>
+                    <th>قیمت کل</th>
+                    <th>عملیات</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if cart_items %}
+                    {% for item in cart_items %}
+                    <tr>
+                        <td>{{ item.product.name }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>{{ item.product.price|floatformat:0 }} تومان</td>
+                        <td>{{ item.total|floatformat:0 }} تومان</td>
+                        <td>
+                            <form method="post" action="{% url 'remove_from_cart' item.product.id %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-danger btn-sm">حذف</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="5">سبد خرید شما خالی است.</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+
+        <!-- کادر جمع کل -->
+        <div class="summary-container">
+            <div class="summary-box">
+                <h5>جمع کل: <span class="text-success fw-bold">{{ total_price|floatformat:0 }} تومان</span></h5>
+                {% if cart_items %}
+                    <a href="{% url 'checkout' %}" class="checkout-btn">تسویه حساب</a>
+                {% else %}
+                    <button class="checkout-btn" disabled>تسویه حساب</button>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

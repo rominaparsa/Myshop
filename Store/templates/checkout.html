@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}تسویه حساب{% endblock %}
+
+{% block content %}
+<div style="max-width: 320px; margin: 40px auto; padding: 15px; background: #fff; border: 2px solid #198754; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1);" dir="rtl">
+    <h2 style="color: #198754; text-align: center; margin-bottom: 15px; font-size: 1.25rem; font-weight: 700;">تسویه حساب</h2>
+    <form method="post" action="" style="display: flex; flex-direction: column; gap: 10px;">
+        {% csrf_token %}
+        <label for="name" style="font-weight: 600; margin-bottom: 4px; font-size: 0.9rem;">نام و نام خانوادگی:</label>
+        <input type="text" id="name" name="name" required
+            style="width: 100%; padding: 6px; border: 1.5px solid #198754; border-radius: 8px; box-sizing: border-box; font-size: 0.9rem;" />
+
+        <label for="address" style="font-weight: 600; margin-bottom: 4px; font-size: 0.9rem;">آدرس ارسال:</label>
+        <textarea id="address" name="address" rows="2" required
+            style="width: 100%; padding: 6px; border: 1.5px solid #198754; border-radius: 8px; box-sizing: border-box; font-size: 0.9rem; resize: none;"></textarea>
+
+        <label for="phone" style="font-weight: 600; margin-bottom: 4px; font-size: 0.9rem;">شماره تماس:</label>
+        <input type="tel" id="phone" name="phone" required
+            style="width: 100%; padding: 6px; border: 1.5px solid #198754; border-radius: 8px; box-sizing: border-box; font-size: 0.9rem;" />
+
+        <button type="submit"
+            style="width: 100%; background-color: #198754; color: white; font-weight: 700; padding: 8px; border: none; border-radius: 8px; font-size: 0.95rem; cursor: pointer;">
+            ثبت سفارش
+        </button>
+    </form>
+</div>
+{% endblock %}

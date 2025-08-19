@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}لیست محصولات{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 1100px; margin: auto; padding: 20px 15px;">
+
+    <div class="row g-4">
+        {% for product in products %}
+            <div class="col-md-3 col-sm-6">
+                <div style="border: 1px solid #ddd; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.1); background: #fff; transition: transform 0.3s;">
+                    <div style="height: 180px; overflow: hidden;">
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                        {% else %}
+                            <img src="{% static 'images/default-product.jpg' %}" alt="تصویر پیش‌فرض" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                        {% endif %}
+                    </div>
+                    <div style="padding: 15px; text-align: right; font-family: Tahoma, sans-serif;">
+                        <h5 style="margin-bottom: 10px; font-weight: 600; font-size: 1.1rem;">
+                            <a href="{% url 'product_detail' product.id %}" style="text-decoration: none; color: #0e76a8;">
+                                {{ product.name }}
+                            </a>
+                        </h5>
+                        <div style="color: #198754; font-weight: bold; margin-bottom: 8px;">{{ product.price }} تومان</div>
+                        <p style="font-size: 0.9rem; color: #555;">{{ product.description|truncatewords:15 }}</p>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p>هیچ محصولی موجود نیست.</p>
+        {% endfor %}
+    </div>
+
+    <!-- Vote For Future Products Section -->
+    <div class="content-section" style="margin-top: 50px;">
+        <h2 style="margin-bottom: 25px; font-weight: 700; color: #0e76a8;">رأی‌گیری برای محصولات آینده</h2>
+        <div class="row g-3">
+            <div class="col-md-3 col-sm-6">
+                <div style="background-color: #f5f5f5; padding: 15px; border-radius: 10px; text-align: right; font-family: Tahoma, sans-serif;">
+                    <h5 style="margin-bottom: 12px;">خودکار رنگی</h5>
+                    <button class="btn btn-primary" onclick="openVoteModal('pen-colored')">رأی دهید</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vote Confirmation Modal -->
+    <div class="modal fade" id="voteConfirmModal" tabindex="-1" aria-labelledby="voteConfirmModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-center">
+          <div class="modal-header">
+            <h5 class="modal-title w-100" id="voteConfirmModalLabel">تأیید رأی</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="بستن"></button>
+          </div>
+          <div class="modal-body">
+            آیا از انتخاب خود مطمئن هستید؟
+          </div>
+          <div class="modal-footer justify-content-center">
+            <button type="button" class="btn btn-success" onclick="submitVote()">بله</button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">خیر</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- About Us Section -->
+    <div id="about-section" class="content-section" style="background: #f9f9f9; padding: 35px 20px; margin-top: 50px; border-radius: 12px; font-family: Tahoma, sans-serif;">
+        <h2 style="margin-bottom: 25px; font-weight: 700; color: #0e76a8;">درباره ما</h2>
+        <p style="max-width: 700px; line-height: 1.6; color: #444;">
+            فروشگاه لوازم تحریر ما از سال 1390 با هدف ارائه بهترین محصولات با کیفیت و قیمت مناسب شروع به کار کرده است.
+            ما متعهد به رضایت مشتریان و ارائه خدماتی بی‌نظیر هستیم.
+        </p>
+
+        <button onclick="toggleAbout()" style="margin: 15px 0 20px 0; padding: 10px 22px; background:#0e76a8; color:#fff; border:none; border-radius:8px; cursor:pointer; font-weight: 700;">
+            مطالعه بیشتر
+        </button>
+
+        <div id="about-full" style="display: none; background:#e8f0fe; padding: 18px; border-radius: 10px; max-width: 700px; line-height: 1.5; color: #333;">
+            <p>
+                فروشگاه ما با همکاری برندهای معتبر، انواع خودکار، مداد، دفتر، ماژیک و کاغذ را با بهترین کیفیت و قیمت مناسب عرضه می‌کند.  
+                هدف ما جلب رضایت شما و ارائه خدمات پس از فروش بی‌نظیر است.
+            </p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function toggleAbout() {
+        const fullText = document.getElementById('about-full');
+        fullText.style.display = fullText.style.display === 'none' ? 'block' : 'none';
+    }
+
+    let selectedFutureProduct = null;
+
+    function openVoteModal(productId) {
+        selectedFutureProduct = productId;
+        const modal = new bootstrap.Modal(document.getElementById('voteConfirmModal'));
+        modal.show();
+    }
+
+    function submitVote() {
+        console.log("شما رأی دادید به محصول:", selectedFutureProduct);
+        const modal = bootstrap.Modal.getInstance(document.getElementById('voteConfirmModal'));
+        modal.hide();
+        alert("رأی شما با موفقیت ثبت شد. متشکریم!");
+    }
+</script>
+{% endblock %}

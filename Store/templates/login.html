@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<style>
+  .form-box {
+      width: 300px;
+      margin: 40px auto;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      background-color: #f9f9f9;
+      direction: rtl;
+      text-align: right;
+  }
+
+  .form-group {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 15px;
+  }
+
+  .form-group label {
+      width: 90px;
+      font-weight: bold;
+      font-size: 14px;
+  }
+
+  .form-group input {
+      flex-grow: 1;
+      padding: 5px;
+      font-size: 14px;
+      border: 1px solid #aaa;
+      border-radius: 5px;
+      text-align: right;
+  }
+
+  button {
+      background-color: #0e76a8;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      width: 100%;
+  }
+
+  button:hover {
+      background-color: #0b5c88;
+  }
+</style>
+
+<div class="form-box">
+  <h2 style="text-align: center; margin-bottom: 20px;">ورود</h2>
+  <form method="post">
+    {% csrf_token %}
+    <div class="form-group">
+      <label for="username">نام کاربری:</label>
+      <input type="text" id="username" name="username" placeholder="نام کاربری">
+    </div>
+    <div class="form-group">
+      <label for="password">رمز عبور:</label>
+      <input type="password" id="password" name="password" placeholder="رمز عبور">
+    </div>
+    <button type="submit">ورود</button>
+  </form>
+</div>
+{% endblock %}

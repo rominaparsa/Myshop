@@ -1,0 +1,162 @@
+@font-face {
+    font-family: 'IranianSans';
+    src: url('../fonts/IranianSans.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+
+/* تنظیمات کلی بدنه */
+body {
+    direction: rtl;
+    text-align: right;
+    font-family: 'IranianSans', Tahoma, sans-serif;
+    background-color: #fff;
+    margin: 0;
+    padding: 0;
+}
+
+/* منو ناوبری */
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    padding: 0 20px;
+    margin: 0;
+    background-color: #0e76a8;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+    padding: 10px 15px;
+    display: block;
+}
+
+nav ul li a:hover {
+    color: #ffcc00;
+}
+
+/* دکمه‌ها */
+button {
+    background-color: #0e76a8;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+button:hover {
+    background-color: #0b5c88;
+}
+
+/* بخش درباره ما */
+.about-preview {
+    background-color: #f0f8ff;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: right;
+}
+
+#about-full {
+    background-color: #e8f0fe;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: right;
+}
+
+/* محصولات */
+.product-item {
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    text-align: right;
+}
+
+.product-thumb img {
+    max-width: 100%;
+    border-radius: 8px;
+    display: block;
+    margin-inline-start: 0;
+    margin-inline-end: auto;
+}
+
+.price {
+    color: #0e76a8;
+    font-weight: bold;
+}
+
+/* ستون بندی ساده */
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: flex-start;
+}
+
+.col-md-3 {
+    width: calc(25% - 20px);
+}
+
+.col-sm-6 {
+    width: calc(50% - 20px);
+}
+
+@media (max-width: 768px) {
+    .col-md-3,
+    .col-sm-6 {
+        width: 100%;
+    }
+
+    form {
+        margin: 10px;
+    }
+
+    nav {
+        margin-bottom: 10px;
+    }
+
+    header {
+        margin-bottom: 25px;
+    }
+
+    .form-box {
+        width: 300px;
+        margin: 30px auto;
+        padding: 20px;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        background-color: #f9f9f9;
+        direction: rtl;
+        text-align: right;
+    }
+
+    .form-group {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 15px;
+    }
+
+    .form-group label {
+        width: 90px;
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    .form-group input {
+        flex-grow: 1;
+        padding: 5px;
+        font-size: 14px;
+        border: 1px solid #aaa;
+        border-radius: 5px;
+        text-align: right;
+    }
+}
